@@ -1,0 +1,76 @@
+<div class="game-container">
+  <div class="game-info" *ngIf="gameActive">
+    <div class="score">Score: {{ score }}</div>
+    <div class="timer">Time: {{ timeRemaining }}s</div>
+  </div>
+
+  <div class="message" *ngIf="gameActive && message" [ngClass]="messageType">
+    {{ message }}
+  </div>
+
+  <div class="game-board">
+    <div class="overlay" *ngIf="!gameActive">
+      <div class="overlay-content">
+        <h1>🦅 Lee Whacker 🦅</h1>
+        <div class="instructions">
+          <p>Whack the creepy animals (moles, spiders, rats, snakes) for points!</p>
+          <p class="lee-tip">🤕 Lee takes two whacks but awards +30 points!</p>
+          <p class="warning">⚠️ Don't whack the eagle! You'll lose points!</p>
+        </div>
+        <button class="start-button" (click)="startGame()">
+          Start Game
+        </button>
+      </div>
+    </div>
+    <div 
+      *ngFor="let hole of holes" 
+      class="hole"
+      (click)="whack(hole)"
+      [class.active]="hole.isVisible && hole.hasAnimal"
+    >
+      <div class="hole-top"></div>
+      <div class="animal-container" *ngIf="hole.hasAnimal && hole.isVisible">
+        <div class="animal">
+          <div *ngIf="hole.animalType === 'lee'" class="lee-character" [class.hit]="hole.whackCount === 1">
+            <div class="lee-head">
+              <div class="lee-ear left"></div>
+              <div class="lee-ear right"></div>
+              <div class="lee-brow left"></div>
+              <div class="lee-brow right"></div>
+              <div class="lee-eye left"></div>
+              <div class="lee-eye right"></div>
+              <div class="lee-mouth"></div>
+              <div class="lee-sweat"></div>
+            </div>
+            <div class="lee-hoodie">
+              <div class="lee-hoodie-neck"></div>
+              <div class="lee-hoodie-body"></div>
+              <div class="lee-hoodie-string left"></div>
+              <div class="lee-hoodie-string right"></div>
+            </div>
+          </div>
+          <div *ngIf="hole.animalType === 'eagle'" class="eagle">
+            <div class="eagle-head">
+              <div class="eagle-crest"></div>
+              <div class="eagle-eye left"></div>
+              <div class="eagle-eye right"></div>
+              <div class="eagle-beak"></div>
+            </div>
+            <div class="eagle-body"></div>
+            <div class="eagle-wing left"></div>
+            <div class="eagle-wing right"></div>
+            <div class="eagle-legs">
+              <div class="eagle-foot"></div>
+              <div class="eagle-foot"></div>
+            </div>
+          </div>
+          <div *ngIf="hole.animalType === 'mole'" class="mole">🦫</div>
+          <div *ngIf="hole.animalType === 'spider'" class="spider">🕷️</div>
+          <div *ngIf="hole.animalType === 'rat'" class="rat">🐀</div>
+          <div *ngIf="hole.animalType === 'snake'" class="snake">🐍</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
