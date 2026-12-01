@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Eagle from "./Eagle";
+import GoldenApple from "./GoldenApple";
 import { sfx } from "./sounds";
 
 type Kind = "lee" | "eagle" | "apple";
@@ -249,7 +250,10 @@ export default function Game() {
     >
       <header className="hud">
         <h1 className="title">
-          High-Five <span>Mr. Lee</span>!
+          High-Five{" "}
+          <span className="nowrap">
+            <span>Mr. Lee</span>!
+          </span>
         </h1>
         <div className="stats">
           <div className="stat">
@@ -291,10 +295,10 @@ export default function Game() {
             >
               {p?.kind === "lee" && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src="/lee-head.jpg" alt="Mr. Lee" draggable={false} />
+                <img src="/lee-five.jpg" alt="Mr. Lee, hand up for a high five" draggable={false} />
               )}
               {p?.kind === "eagle" && <Eagle awake={p.hit} />}
-              {p?.kind === "apple" && <span className="apple">🍎</span>}
+              {p?.kind === "apple" && <GoldenApple />}
               {p?.hit && p.kind === "lee" && (
                 <>
                   <span className="sparkles">✨</span>
@@ -343,7 +347,9 @@ export default function Game() {
                     </p>
                   </div>
                   <div>
-                    <span className="mini-apple">🍎</span>
+                    <span className="mini-apple">
+                      <GoldenApple />
+                    </span>
                     <p>
                       <b>Golden apple</b>
                       <br />
