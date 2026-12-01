@@ -26,14 +26,14 @@ const LEE_QUOTES = [
   "Is that gum?!",
 ];
 
-const EAGLE_SCREAMS = [
-  "NOT OUR EAGLE!",
-  "SQUAWK!!",
-  "Protect the mascot!",
-  "Eagle down!",
+const EAGLE_WAKES = [
+  "SQUAWK! I was napping!",
+  "Shhh! Eagle nap time!",
+  "Who woke me up?!",
+  "Five more minutes...",
 ];
 
-const HIT_WORDS = ["BONK!", "BOOP!", "WHAM!", "POW!", "BONK!"];
+const HIGH_FIVE_WORDS = ["High five!", "Nice!", "Awesome!", "Way to go!", "Up top!", "Woo-hoo!"];
 
 const BEST_KEY = "whack-a-lee-best";
 const bestListeners = new Set<() => void>();
@@ -61,7 +61,7 @@ export default function Game() {
   const [floaters, setFloaters] = useState<Floater[]>([]);
   const [shake, setShake] = useState(false);
   const [overReason, setOverReason] = useState<"time" | "eagle">("time");
-  const [whack, setWhack] = useState(false);
+  const [slap, setSlap] = useState(false);
   const [finalWasBest, setFinalWasBest] = useState(false);
   const [mouse, setMouse] = useState({ x: -200, y: -200 });
 
@@ -131,7 +131,7 @@ export default function Game() {
           setHoles((hs) => {
             const cur = hs[hole];
             if (!cur || cur.id !== id) return hs;
-            if (!cur.hit && cur.kind === "lee") setCombo(0); // Lee escaped!
+            if (!cur.hit && cur.kind === "lee") setCombo(0); // Lee left hanging!
             const next = [...hs];
             next[hole] = null;
             return next;
@@ -217,8 +217,8 @@ export default function Game() {
       setCombo(newCombo);
       const bonus = newCombo >= 10 ? 3 : newCombo >= 5 ? 2 : 1;
       addScore(bonus);
-      addFloater(i, bonus > 1 ? `${pick(HIT_WORDS)} x${bonus}` : pick(HIT_WORDS), true);
-      sfx.bonk();
+      addFloater(i, bonus > 1 ? `${pick(HIGH_FIVE_WORDS)} x${bonus}` : pick(HIGH_FIVE_WORDS), true);
+      sfx.highFive();
     } else if (p.kind === "apple") {
       addScore(5);
       addFloater(i, "+5 Apple for the teacher!", true);
@@ -226,7 +226,7 @@ export default function Game() {
     } else {
       setCombo(0);
       addScore(-3);
-      addFloater(i, pick(EAGLE_SCREAMS), false);
+      addFloater(i, pick(EAGLE_WAKES), false);
       setShake(true);
       later(() => setShake(false), 400);
       sfx.oops();
@@ -237,8 +237,8 @@ export default function Game() {
   };
 
   const onPointerDown = () => {
-    setWhack(true);
-    later(() => setWhack(false), 120);
+    setSlap(true);
+    later(() => setSlap(false), 120);
   };
 
   return (
@@ -249,7 +249,7 @@ export default function Game() {
     >
       <header className="hud">
         <h1 className="title">
-          Whack-a-<span>Lee</span>!
+          High-Five <span>Mr. Lee</span>!
         </h1>
         <div className="stats">
           <div className="stat">
@@ -261,11 +261,11 @@ export default function Game() {
             <b className={timeLeft <= 5 && phase === "playing" ? "urgent" : ""}>{timeLeft}</b>
           </div>
           <div className="stat">
-            <small>Eagle hearts</small>
+            <small>Eagle naps</small>
             <b className="hearts">
               {Array.from({ length: START_LIVES }, (_, i) => (
                 <span key={i} className={i < lives ? "" : "lost"}>
-                  ❤️
+                  💤
                 </span>
               ))}
             </b>
@@ -293,9 +293,14 @@ export default function Game() {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src="/lee-head.jpg" alt="Mr. Lee" draggable={false} />
               )}
-              {p?.kind === "eagle" && <Eagle />}
+              {p?.kind === "eagle" && <Eagle awake={p.hit} />}
               {p?.kind === "apple" && <span className="apple">🍎</span>}
-              {p?.hit && p.kind === "lee" && <span className="stars">💫</span>}
+              {p?.hit && p.kind === "lee" && (
+                <>
+                  <span className="sparkles">✨</span>
+                  <span className="five">✋</span>
+                </>
+              )}
             </button>
             </div>
             <div className="hole-front" />
@@ -316,13 +321,13 @@ export default function Game() {
           <div className="card">
             {phase === "menu" ? (
               <>
-                <h2>Whack-a-Lee!</h2>
+                <h2>High-Five Mr. Lee!</h2>
                 <div className="rules">
                   <div>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src="/lee-head.jpg" alt="" className="mini" />
                     <p>
-                      <b>Bonk Mr. Lee</b>
+                      <b>High-five Mr. Lee</b>
                       <br />
                       +1 point (combos get more!)
                     </p>
@@ -332,9 +337,9 @@ export default function Game() {
                       <Eagle />
                     </span>
                     <p>
-                      <b>DON&apos;T bonk the school eagle!</b>
+                      <b>Shh! Don&apos;t wake the napping eagle!</b>
                       <br />
-                      −3 points and you lose a heart
+                      −3 points. Wake it 3 times and it&apos;s game over
                     </p>
                   </div>
                   <div>
@@ -347,14 +352,14 @@ export default function Game() {
                   </div>
                 </div>
                 <button className="big" onClick={start}>
-                  Start! 🔨
+                  Start! ✋
                 </button>
               </>
             ) : (
               <>
-                <h2>{overReason === "eagle" ? "You bonked the eagle! 😭" : "Time's up! ⏰"}</h2>
+                <h2>{overReason === "eagle" ? "You woke up the eagle! 🦅" : "Time's up! ⏰"}</h2>
                 <p className="final">
-                  You bonked Mr. Lee for <b>{score}</b> points!
+                  You gave Mr. Lee <b>{score}</b> points of high fives!
                 </p>
                 {finalWasBest && <p className="newbest">🏆 New high score! 🏆</p>}
                 <p className="grade">Report card: {grade(score)}</p>
@@ -369,11 +374,11 @@ export default function Game() {
 
       {phase === "playing" && (
         <div
-          className={`hammer ${whack ? "whack" : ""}`}
+          className={`hand ${slap ? "slap" : ""}`}
           style={{ left: mouse.x, top: mouse.y }}
           aria-hidden
         >
-          🔨
+          ✋
         </div>
       )}
     </main>
