@@ -295,7 +295,7 @@ export default function Game() {
             >
               {p?.kind === "lee" && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src="/lee-five.jpg" alt="Mr. Lee, hand up for a high five" draggable={false} />
+                <img src="/uriah-five.jpg" alt="Uriah, ready for a high five" draggable={false} />
               )}
               {p?.kind === "eagle" && <Eagle awake={p.hit} />}
               {p?.kind === "apple" && <GoldenApple />}
@@ -329,7 +329,7 @@ export default function Game() {
                 <div className="rules">
                   <div>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/lee-head.jpg" alt="" className="mini" />
+                    <img src="/uriah-head.jpg" alt="" className="mini" />
                     <p>
                       <b>High-five Mr. Lee</b>
                       <br />
